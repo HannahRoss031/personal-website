@@ -1,78 +1,219 @@
+:root {
+    --teal: #0097b2;
+    --green: #7bd95a;
+    --purple: #8b5cff;
+    --ink: #111418;
+    --white: #ffffff;
+}
 
-html{
+* {
+    box-sizing: border-box;
+}
+
+html {
     font-style: normal;
     scroll-behavior: smooth;
 }
 
-body{
-    background-color: midnightblue;
+body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: hidden;
 }
 
-a {
-    color: floralwhite;
-    font-size: larger;
-    font-weight: bold;
+main {
+    position: relative;
+    z-index: 1;
 }
 
-nav a:first-of-type {
-    margin-left: auto;
+.svgDefs {
+    position: absolute;
+    width: 0;
+    height: 0;
 }
 
-h1 {
-    color: floralwhite;
-    padding-left: 150px;
+a:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-h2 {
-    color: floralwhite;
-    margin: 0;
+/* ---------- Top bar ---------- */
+
+.navBar {
+    background: var(--teal);
+    padding: 0 clamp(20px, 5vw, 56px);
 }
 
 nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 92px;
     display: flex;
     flex-direction: row;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px 28px;
     align-items: center;
 }
 
-.navBar {
-    background-color: navy;
-
-    padding: 40px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+nav a.brand {
+    color: var(--ink);
+    font-family: "Cookie", cursive;
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    line-height: 1;
+    padding: 0;
+    border-bottom: none;
 }
 
-#sideBar{
-    background-image: url("beautifulorchids.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-
-    min-height: 100vh;
-    width: 10vw;
+nav a {
+    color: var(--white);
+    font-size: 1.35rem;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 6px 4px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s ease;
 }
 
-.projects {
-    display: flex;
-    color: floralwhite;
+nav a:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.85);
 }
 
-.projectRow{
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    margin-top: 120px;
+/* ---------- Page content ---------- */
+
+#sideBar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 56px) 280px;
 }
 
-.projectCard{
-    background-color: darkblue;
-    color: floralwhite;
+h1 {
+    margin: 0 0 32px;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
 
-    height: 30vh;
-    width: 30vw;
+.projectRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
 
-    padding: 10px;
-    text-align: center;
-    margin-right: 20px;
+.projectCard {
+    position: relative;
+    background: var(--white);
+    border: 2px solid #d5eef3;
+    border-radius: 24px;
+    padding: 28px 26px 26px;
+    text-align: left;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* gradient strip echoes the swirls */
+.projectCard::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--teal), var(--green) 55%, var(--purple));
+}
+
+.projectCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal);
+}
+
+.projectCard h3 {
+    margin: 6px 0 4px;
+    font-size: 1.4rem;
+    font-weight: 900;
+}
+
+.projectCard h3 a {
+    color: var(--teal);
+    text-decoration: none;
+}
+
+.projectCard h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.projectCard h4 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #5b6670;
+}
+
+.projectCard p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 60ch;
+}
+
+/* ---------- Corner swirls ---------- */
+
+.swirls {
+    position: fixed;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.swirlsLeft {
+    left: 0;
+}
+
+.swirlsRight {
+    right: 0;
+}
+
+.swirl {
+    position: absolute;
+    bottom: 0;
+}
+
+.swirlGreen {
+    width: clamp(160px, 24vw, 330px);
+    height: clamp(160px, 24vw, 330px);
+    left: clamp(-70px, -5vw, -30px);
+    bottom: clamp(-70px, -6vw, -40px);
+}
+
+.swirlPurple {
+    width: clamp(120px, 19vw, 270px);
+    height: clamp(120px, 19vw, 270px);
+    left: clamp(70px, 11vw, 160px);
+    bottom: clamp(-40px, -4vw, -20px);
+    transform: rotate(35deg);
+}
+
+.swirlTeal {
+    width: clamp(150px, 22vw, 300px);
+    height: clamp(150px, 22vw, 300px);
+    right: clamp(-90px, -7vw, -50px);
+    bottom: clamp(-90px, -8vw, -50px);
+    transform: scaleX(-1) rotate(-10deg);
+}
+
+@media (max-width: 600px) {
+    nav a {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

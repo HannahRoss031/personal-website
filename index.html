@@ -1,69 +1,100 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html class="no-js" lang="en">
 
 <head>
-    <link rel='stylesheet' href='home.css'>
-    <script src="home.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hannah Ross</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="home.css">
+    <script src="home.js" defer></script>
 </head>
 
 <body>
-    <main>
-        <section id="home">
-            <div class="homeContainer">
-                <nav>
+<!-- Shared swirl shapes -->
+<svg class="svgDefs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="gradTealGreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0097b2" />
+            <stop offset="1" stop-color="#7bd95a" />
+        </linearGradient>
+        <linearGradient id="gradBluePurple" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#6fc3ee" />
+            <stop offset="1" stop-color="#8b5cff" />
+        </linearGradient>
+        <symbol id="swirlA" viewBox="0 0 200 200">
+            <path d="M18 112 C6 50 78 12 130 28 C186 46 204 112 166 156 C130 202 38 192 18 112Z" fill="url(#gradTealGreen)" />
+            <path d="M112 106 C96 78 58 94 68 126 C80 160 134 152 142 114 C152 72 102 52 68 68"
+                  fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="swirlB" viewBox="0 0 200 200">
+            <path d="M18 112 C6 50 78 12 130 28 C186 46 204 112 166 156 C130 202 38 192 18 112Z" fill="url(#gradBluePurple)" />
+            <path d="M112 106 C96 78 58 94 68 126 C80 160 134 152 142 114 C152 72 102 52 68 68"
+                  fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+    </defs>
+</svg>
 
-                    <div class="homeCard">
-                        <a href="index.html"><span>Home</span>
-                        </a>
-                    </div>
+<!-- swirls in the bottom corners -->
+<div class="swirls swirlsLeft" aria-hidden="true">
+    <svg class="swirl swirlPurple"><use href="#swirlB" /></svg>
+    <svg class="swirl swirlGreen"><use href="#swirlA" /></svg>
+</div>
+<div class="swirls swirlsRight" aria-hidden="true">
+    <svg class="swirl swirlTeal"><use href="#swirlA" /></svg>
+</div>
 
-                    <div class="aboutCard">
-                        <a href="about.html" title="Background -- Interests -- Skills -- Experience">
-                            <span>About</span>
-                        </a>
-                    </div>
+<main>
+    <section id="home">
+        <div class="homeContainer">
+            <nav>
+                <a class="brand" href="index.html">Hannah Ross</a>
+                <a href="project.html">Projects</a>
+            </nav>
+        </div>
+    </section>
 
-                    <div class="projectsCard">
-                        <a href="projects.html" title="Details About My Work"><span>Projects</span>
-                        </a>
-                    </div>
-
-                    <div class="contactCard">
-                        <a href="contact.html" title="Email -- Mobile Phone -- Social Media"><span>Contact</span>
-                        </a>
-                    </div>
-
-                </nav>
-            </section>
-                <header>
-                    <section id="myName">
-                        <h2>Hannah Ross</h2>
+    <div class="hero">
+        <div class="heroText">
+            <header>
+                <section id="myName">
+                    <h2>Hi, I'm Hannah!</h2>
                     <h3>Baylor University</h3>
                     <h3>Computer Science | Data Science</h3>
-                    </section>
-                </header>
+                </section>
+            </header>
 
-        <section class="socialContainer">
-            <a href="https://www.instagram.com/hannah_ross_03/"
-               target="_blank"
-               rel="noopener noreferrer"
-               id="instaBox">
-            </a>
+            <section class="intro">
+                <p>I'm a junior at Baylor University majoring in Computer Science with a minor
+                    in Data Science. I got into software development because I love building things
+                    that actually work, and I get better with every project I take on.</p>
+                <p>I started with HTML and CSS on this very site, then built a physics-based game
+                    in C++ with SDL2. Now I'm extending my reach by getting really comfortable with
+                    AI tools, using them to learn faster and build more.</p>
+            </section>
 
-            <a href="https://www.linkedin.com/in/hannah-ross03"
-               target="_blank"
-               rel="noopener noreferrer"
-               id="linkedinBox">
-            </a>
+            <section class="socialContainer">
+                <a class="btn btnGithub"
+                   href="https://github.com/HannahRoss031"
+                   target="_blank"
+                   rel="noopener noreferrer">GitHub</a>
 
-            <a href="https://github.com/HannahRoss031"
-               target="_blank"
-               rel="noopener noreferrer"
-               id="githubBox">
-            </a>
+                <a class="btn btnLinkedin"
+                   href="https://www.linkedin.com/in/hannah-ross03"
+                   target="_blank"
+                   rel="noopener noreferrer">LinkedIn</a>
+            </section>
 
-        </section>
+            <p class="emailLine">Email: <a href="mailto:Hannah_Ross1@baylor.edu">Hannah_Ross1@baylor.edu</a></p>
+        </div>
 
-    </main>
+        <div class="heroCircle"><img src="me.png" alt="Hannah Ross"></div>
+    </div>
+</main>
 </body>
+
 </html>
